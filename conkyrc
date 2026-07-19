@@ -1,0 +1,95 @@
+conky.config = {
+    alignment = 'top_right',
+    background = false,
+    border_width = 0,
+    cpu_avg_samples = 2,
+    default_color = 'white',
+    default_outline_color = 'white',
+    default_shade_color = 'white',
+    double_buffer = true,
+    draw_borders = false,
+    draw_graph_borders = true,
+    draw_outline = false,
+    draw_shades = false,
+    extra_newline = false,
+    font = 'IBM Plex Mono',
+    gap_x = 35,
+    gap_y = 70,
+    maximum_width = 260,
+    net_avg_samples = 2,
+    no_buffers = true,
+    out_to_console = false,
+    out_to_stderr = false,
+    own_window = true,
+    own_window_argb_visual = true, -- Enable ARGB visual for modern transparency
+    own_window_argb_value = 180, -- Semi-transparent dark glass overlay
+    own_window_class = 'Conky',
+    own_window_colour = '000000',
+    own_window_hints = 'undecorated,below,sticky,skip_taskbar,skip_pager', -- Kept below for dock type
+    own_window_transparent = false,
+    own_window_type = 'dock',
+    override_utf8_locale = true,
+    show_graph_range = false,
+    show_graph_scale = false,
+    stippled_borders = 0,
+    total_run_times = 0,
+    update_interval = 1.0,
+    uppercase = true,
+    use_spacer = 'none',
+    use_xft = true,
+    xftalpha = 1.0,
+}
+
+conky.text = [[
+${font IBM Plex Mono:size=11}${color grey}Distro $alignr${color}${exec lsb_release -ds}
+
+${color grey}CPU $alignr${color}$cpu%
+${color grey}${cpugraph cpu0 25,260 #d4a8ff #d4a8ff}
+${color grey}Freq ${font IBM Plex Mono:size=10.5}$alignr${color}$freq_g Ghz
+
+${font IBM Plex Mono:size=11}${color grey}Tctl    Tccd1${goto 140}${alignr}Tccd2
+${color}${hwmon k10temp temp 1}°C    ${hwmon k10temp temp 3}°C${alignr}${hwmon k10temp temp 4}°C
+
+${font IBM Plex Mono:size=11}${color grey}Core Usage
+${font IBM Plex Mono:size=9.5}${color grey}C01: ${color}${goto 48}${cpu cpu1}% ${goto 90}${color #d4a8ff}${cpubar cpu1 5,170}${color}
+${color grey}C02: ${color}${goto 48}${cpu cpu2}% ${goto 90}${color #49A3FC}${cpubar cpu2 5,170}${color}
+${color grey}C03: ${color}${goto 48}${cpu cpu3}% ${goto 90}${color #50fa7b}${cpubar cpu3 5,170}${color}
+${color grey}C04: ${color}${goto 48}${cpu cpu4}% ${goto 90}${color #ffb86c}${cpubar cpu4 5,170}${color}
+${color grey}C05: ${color}${goto 48}${cpu cpu5}% ${goto 90}${color #d4a8ff}${cpubar cpu5 5,170}${color}
+${color grey}C06: ${color}${goto 48}${cpu cpu6}% ${goto 90}${color #49A3FC}${cpubar cpu6 5,170}${color}
+${color grey}C07: ${color}${goto 48}${cpu cpu7}% ${goto 90}${color #50fa7b}${cpubar cpu7 5,170}${color}
+${color grey}C08: ${color}${goto 48}${cpu cpu8}% ${goto 90}${color #ffb86c}${cpubar cpu8 5,170}${color}
+${color grey}C09: ${color}${goto 48}${cpu cpu9}% ${goto 90}${color #d4a8ff}${cpubar cpu9 5,170}${color}
+${color grey}C10: ${color}${goto 48}${cpu cpu10}% ${goto 90}${color #49A3FC}${cpubar cpu10 5,170}${color}
+${color grey}C11: ${color}${goto 48}${cpu cpu11}% ${goto 90}${color #50fa7b}${cpubar cpu11 5,170}${color}
+${color grey}C12: ${color}${goto 48}${cpu cpu12}% ${goto 90}${color #ffb86c}${cpubar cpu12 5,170}${color}
+
+${font IBM Plex Mono:size=11}${color grey}RAM${font IBM Plex Mono:size=10.5}$alignr${color}$mem/$memmax
+${color #BEC8CB}${membar 5}
+
+${font IBM Plex Mono:size=11}${color grey}Root${goto 143.5}${color grey}Home
+${color #BEC8CB}${fs_bar 5,120 /}${alignr}${fs_bar 5,120 /home}
+${font IBM Plex Mono:size=10.5}${color grey}${fs_used /}/${fs_size /}${goto 143.5}${color grey}${fs_used /home}/${fs_size /home}
+
+
+$alignc${color grey}Network
+$alignc${if_up usb0}${color #00a558}USB${else}${if_existing /proc/net/route wlxfc221c300c66}${color #49A3FC}${wireless_essid wlxfc221c300c66} [WIFI]${else}${if_existing /proc/net/route wlo1}${color #49A3FC}${wireless_essid wlo1} [WIFI]${else}${color #e66529}Not Connected${endif}${endif}${endif}
+${if_up usb0}${color grey}Up${goto 143.5}${color grey}Down
+${color #BEC8CB}${upspeedgraph usb0 25,120 #ffd4a8 #ffd4a8}${alignr}${downspeedgraph usb0 25,120 #a8ffa8 #a8ffa8}
+${font IBM Plex Mono:size=10.5}${color grey}${upspeedf usb0} kib/s${goto 143.5}${color grey}${downspeedf usb0} kib/s
+${endif}${if_existing /proc/net/route wlxfc221c300c66}
+${font IBM Plex Mono:size=11}${color grey}Up${goto 143.5}${color grey}Down
+${color #BEC8CB}${upspeedgraph wlxfc221c300c66 25,120 #ffd4a8 #ffd4a8}${alignr}${downspeedgraph wlxfc221c300c66 25,120 #a8ffa8 #a8ffa8}
+${font IBM Plex Mono:size=10.5}${color grey}${upspeedf wlxfc221c300c66} kib/s${goto 143.5}${color grey}${downspeedf wlxfc221c300c66} kib/s
+${endif}${if_existing /proc/net/route wlo1}${if_existing /proc/net/route wlxfc221c300c66}${else}
+${font IBM Plex Mono:size=11}${color grey}Up${goto 143.5}${color grey}Down
+${color #BEC8CB}${upspeedgraph wlo1 25,120 #ffd4a8 #ffd4a8}${alignr}${downspeedgraph wlo1 25,120 #a8ffa8 #a8ffa8}
+${font IBM Plex Mono:size=10.5}${color grey}${upspeedf wlo1} kib/s${goto 143.5}${color grey}${downspeedf wlo1} kib/s
+${endif}${endif}
+${font IBM Plex Mono:size=11}${color grey}Processes $alignr${color grey}PID
+${font IBM Plex Mono:size=10.5}${color}${top name 1} $alignr${top pid 1}
+${color}${top name 2} $alignr${top pid 2}
+${color}${top name 3} $alignr${top pid 3}
+${color}${top name 4} $alignr${top pid 4}
+${color}${top name 5} $alignr${top pid 5}
+]]
