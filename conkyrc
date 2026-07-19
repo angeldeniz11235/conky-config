@@ -64,19 +64,28 @@ ${font IBM Plex Mono:size=10.5}${color grey}${fs_used /}/${fs_size /}${goto 143.
 
 
 $alignc${color grey}Network
-$alignc${if_up usb0}${color #00a558}USB${else}${if_existing /proc/net/route wlxfc221c300c66}${color #49A3FC}${wireless_essid wlxfc221c300c66} [WIFI]${else}${if_existing /proc/net/route wlo1}${color #49A3FC}${wireless_essid wlo1} [WIFI]${else}${color #e66529}Not Connected${endif}${endif}${endif}
-${if_up usb0}${color grey}Up${goto 143.5}${color grey}Down
+$alignc${if_existing /proc/net/route enp37s0}${color #50fa7b}Ethernet (enp37s0)${else}${if_up usb0}${color #00a558}USB${else}${if_existing /proc/net/route wlx7419f816edb1}${color #49A3FC}${wireless_essid wlx7419f816edb1} [WIFI]${else}${if_existing /proc/net/route wlxfc221c300c66}${color #49A3FC}${wireless_essid wlxfc221c300c66} [WIFI]${else}${if_existing /proc/net/route wlo1}${color #49A3FC}${wireless_essid wlo1} [WIFI]${else}${color #e66529}Not Connected${endif}${endif}${endif}${endif}${endif}
+${if_existing /proc/net/route enp37s0}
+${font IBM Plex Mono:size=11}${color grey}Up${goto 143.5}${color grey}Down
+${color #BEC8CB}${upspeedgraph enp37s0 25,120 #ffd4a8 #ffd4a8}${alignr}${downspeedgraph enp37s0 25,120 #a8ffa8 #a8ffa8}
+${font IBM Plex Mono:size=10.5}${color grey}${upspeedf enp37s0} kib/s${goto 143.5}${color grey}${downspeedf enp37s0} kib/s
+${endif}${if_up usb0}${if_existing /proc/net/route usb0}
+${font IBM Plex Mono:size=11}${color grey}Up${goto 143.5}${color grey}Down
 ${color #BEC8CB}${upspeedgraph usb0 25,120 #ffd4a8 #ffd4a8}${alignr}${downspeedgraph usb0 25,120 #a8ffa8 #a8ffa8}
 ${font IBM Plex Mono:size=10.5}${color grey}${upspeedf usb0} kib/s${goto 143.5}${color grey}${downspeedf usb0} kib/s
+${endif}${endif}${if_existing /proc/net/route wlx7419f816edb1}
+${font IBM Plex Mono:size=11}${color grey}Up${goto 143.5}${color grey}Down
+${color #BEC8CB}${upspeedgraph wlx7419f816edb1 25,120 #ffd4a8 #ffd4a8}${alignr}${downspeedgraph wlx7419f816edb1 25,120 #a8ffa8 #a8ffa8}
+${font IBM Plex Mono:size=10.5}${color grey}${upspeedf wlx7419f816edb1} kib/s${goto 143.5}${color grey}${downspeedf wlx7419f816edb1} kib/s
 ${endif}${if_existing /proc/net/route wlxfc221c300c66}
 ${font IBM Plex Mono:size=11}${color grey}Up${goto 143.5}${color grey}Down
 ${color #BEC8CB}${upspeedgraph wlxfc221c300c66 25,120 #ffd4a8 #ffd4a8}${alignr}${downspeedgraph wlxfc221c300c66 25,120 #a8ffa8 #a8ffa8}
 ${font IBM Plex Mono:size=10.5}${color grey}${upspeedf wlxfc221c300c66} kib/s${goto 143.5}${color grey}${downspeedf wlxfc221c300c66} kib/s
-${endif}${if_existing /proc/net/route wlo1}${if_existing /proc/net/route wlxfc221c300c66}${else}
+${endif}${if_existing /proc/net/route wlo1}
 ${font IBM Plex Mono:size=11}${color grey}Up${goto 143.5}${color grey}Down
 ${color #BEC8CB}${upspeedgraph wlo1 25,120 #ffd4a8 #ffd4a8}${alignr}${downspeedgraph wlo1 25,120 #a8ffa8 #a8ffa8}
 ${font IBM Plex Mono:size=10.5}${color grey}${upspeedf wlo1} kib/s${goto 143.5}${color grey}${downspeedf wlo1} kib/s
-${endif}${endif}
+${endif}
 ${execpi 2 /home/wh0/Programming/conky-config/parse_media.py}
 
 ${font IBM Plex Mono:size=11}${color grey}Processes $alignr${color grey}PID
