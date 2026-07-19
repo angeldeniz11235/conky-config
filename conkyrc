@@ -91,7 +91,10 @@ ${color1}Up: ${color0}${upspeed wlo1}${alignr}${color1}Down: ${color0}${downspee
 ${upspeedgraph wlo1 20,120 fda4af fda4af}${alignr}${downspeedgraph wlo1 20,120 34d399 34d399}
 ${endif}
 ${color1}${hr 1}
-${execpi 2 /home/wh0/Programming/conky-config/parse_media.py}
+${execi 2 /home/wh0/Programming/conky-config/parse_media.py}${font IBM Plex Mono:size=11}${color1}Media $alignr${color2}${cat /dev/shm/conky_media_player}
+${if_existing /dev/shm/conky_media_title}${font IBM Plex Mono:size=10.5}${color1}Track: $alignr${color0}${scroll 20 1 ${cat /dev/shm/conky_media_title}}
+${endif}${if_existing /dev/shm/conky_media_artist}${font IBM Plex Mono:size=10.5}${color1}Artist: $alignr${color0}${scroll 20 1 ${cat /dev/shm/conky_media_artist}}
+${endif}${font IBM Plex Mono:size=10.5}${color1}Preset: $alignr${color4}${cat /dev/shm/conky_media_preset}
 ${color1}${hr 1}
 ${font IBM Plex Mono:size=11}${color1}Top Processes $alignr${color1}PID
 ${font IBM Plex Mono:size=10.5}${color0}${top name 1} $alignr${top pid 1}
