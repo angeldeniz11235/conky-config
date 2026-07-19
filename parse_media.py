@@ -3,12 +3,13 @@ import json
 import os
 
 STATUS_FILE = "/home/wh0/Programming/easyeffects-switcher/status.json"
+STATE_FILE = "/dev/shm/conky_media_scroll_state.json"
 
 def write_shm(filename, content):
     try:
         with open(os.path.join("/dev/shm", filename), "w") as f:
             f.write(content)
-    except Exception as e:
+    except Exception:
         pass
 
 def remove_shm(filename):
@@ -20,12 +21,12 @@ def remove_shm(filename):
             pass
 
 def main():
-    # Write empty/inactive files by default on error/missing
     if not os.path.exists(STATUS_FILE):
         write_shm("conky_media_player", "Inactive")
         write_shm("conky_media_preset", "None")
         remove_shm("conky_media_title")
         remove_shm("conky_media_artist")
+        remove_shm("conky_media_scroll_state.json")
         return
 
     try:
@@ -36,6 +37,7 @@ def main():
         write_shm("conky_media_preset", "None")
         remove_shm("conky_media_title")
         remove_shm("conky_media_artist")
+        remove_shm("conky_media_scroll_state.json")
         return
 
     player = data.get("player", "")
@@ -49,35 +51,93 @@ def main():
         write_shm("conky_media_preset", preset if preset else "None")
         remove_shm("conky_media_title")
         remove_shm("conky_media_artist")
+        remove_shm("conky_media_scroll_state.json")
         return
 
-    # Clean up player name
+    # Clean up quotes from title and artist
+    if title:
+        if (title.startswith('"') and title.endswith('"')) or (title.startswith("'") and title.endswith("'")):
+            title = title[1:-1]
+    if artist:
+        if (artist.startswith('"') and artist.endswith('"')) or (artist.startswith("'") and artist.endswith("'")):
+            artist = artist[1:-1]
+
+    # Load scroll state
+    state = {"title": "", "title_offset": 0, "artist": "", "artist_offset": 0}
+    if os.path.exists(STATE_FILE):
+        try:
+            with open(STATE_FILE, "r") as f:
+                state = json.load(f)
+        except Exception:
+            pass
+
+    # Update title scroll state
+    if title:
+        if state.get("title") == title:
+            # Increment offset
+            offset = state.get("title_offset", 0) + 2
+            # Wrap around if reached the end of padded string
+            if offset >= len(title) + 3:
+                offset = 0
+            state["title_offset"] = offset
+        else:
+            state["title"] = title
+            state["title_offset"] = 0
+    else:
+        state["title"] = ""
+        state["title_offset"] = 0
+
+    # Update artist scroll state
+    if artist:
+        if state.get("artist") == artist:
+            offset = state.get("artist_offset", 0) + 2
+            if offset >= len(artist) + 3:
+                offset = 0
+            state["artist_offset"] = offset
+        else:
+            state["artist"] = artist
+            state["artist_offset"] = 0
+    else:
+        state["artist"] = ""
+        state["artist_offset"] = 0
+
+    # Save state
+    try:
+        with open(STATE_FILE, "w") as f:
+            json.dump(state, f)
+    except Exception:
+        pass
+
+    # Write player and preset
     clean_player = player.split(".instance")[0].capitalize()
     status_label = f" [{status}]" if status else ""
     header = f"{clean_player}{status_label}"
     write_shm("conky_media_player", header)
     write_shm("conky_media_preset", preset if preset else "None")
 
-    # Song Info (Title)
+    # Format and write title
     if title:
-        # Strip outer quotes
-        if (title.startswith('"') and title.endswith('"')) or (title.startswith("'") and title.endswith("'")):
-            title = title[1:-1]
         if len(title) > 20:
-            formatted_title = (title + "   ").replace(" ", "\xa0")
+            padded_title = title + "   "
+            extended_title = padded_title + padded_title
+            offset = state["title_offset"]
+            sliced_title = extended_title[offset : offset + 20]
         else:
-            formatted_title = title.replace(" ", "\xa0")
-        write_shm("conky_media_title", formatted_title)
+            sliced_title = title
+        write_shm("conky_media_title", sliced_title)
     else:
         remove_shm("conky_media_title")
 
-    # Artist Info
+    # Format and write artist
     if artist:
         if len(artist) > 20:
-            formatted_artist = (artist + "   ").replace(" ", "\xa0")
+            padded_artist = artist + "   "
+            extended_artist = padded_artist + padded_artist
+            offset = state["artist_offset"]
+            sliced_artist = extended_artist[offset : offset + 20]
         else:
-            formatted_artist = artist.replace(" ", "\xa0")
-        write_shm("conky_media_artist", formatted_artist)
+            sliced_artist = artist
+        write_shm("conky_media_artist", sliced_artist)
     else:
         remove_shm("conky_media_artist")
 
