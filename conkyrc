@@ -77,6 +77,8 @@ ${font IBM Plex Mono:size=11}${color grey}Up${goto 143.5}${color grey}Down
 ${color #BEC8CB}${upspeedgraph wlo1 25,120 #ffd4a8 #ffd4a8}${alignr}${downspeedgraph wlo1 25,120 #a8ffa8 #a8ffa8}
 ${font IBM Plex Mono:size=10.5}${color grey}${upspeedf wlo1} kib/s${goto 143.5}${color grey}${downspeedf wlo1} kib/s
 ${endif}${endif}
+${execpi 2 /home/wh0/Programming/conky-config/parse_media.py}
+
 ${font IBM Plex Mono:size=11}${color grey}Processes $alignr${color grey}PID
 ${font IBM Plex Mono:size=10.5}${color}${top name 1} $alignr${top pid 1}
 ${color}${top name 2} $alignr${top pid 2}
