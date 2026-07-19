@@ -73,7 +73,7 @@ ${color1}Home $alignr${color0}${fs_used /home} / ${fs_size /home}
 ${color3}${fs_bar 4,260 /home}
 ${color1}${hr 1}
 ${font IBM Plex Mono:size=11}${color1}Network
-$alignc${if_existing /proc/net/route enp37s0}${color4}Ethernet (enp37s0)${else}${if_up usb0}${color4}USB (usb0)${else}${if_existing /proc/net/route wlx7419f816edb1}${color2}${scroll 16 1 ${wireless_essid wlx7419f816edb1}} [WIFI]${else}${if_existing /proc/net/route wlxfc221c300c66}${color2}${scroll 16 1 ${wireless_essid wlxfc221c300c66}} [WIFI]${else}${if_existing /proc/net/route wlo1}${color2}${scroll 16 1 ${wireless_essid wlo1}} [WIFI]${else}${color5}Not Connected${endif}${endif}${endif}${endif}${endif}
+$alignc${if_existing /proc/net/route enp37s0}${color4}Ethernet (enp37s0)${else}${if_up usb0}${color4}USB (usb0)${else}${if_existing /proc/net/route wlx7419f816edb1}${color2}${wireless_essid wlx7419f816edb1} [WIFI]${else}${if_existing /proc/net/route wlxfc221c300c66}${color2}${wireless_essid wlxfc221c300c66} [WIFI]${else}${if_existing /proc/net/route wlo1}${color2}${wireless_essid wlo1} [WIFI]${else}${color5}Not Connected${endif}${endif}${endif}${endif}${endif}
 ${if_existing /proc/net/route enp37s0}
 ${color1}Up: ${color0}${upspeed enp37s0}${alignr}${color1}Down: ${color0}${downspeed enp37s0}
 ${upspeedgraph enp37s0 20,120 fda4af fda4af}${alignr}${downspeedgraph enp37s0 20,120 34d399 34d399}

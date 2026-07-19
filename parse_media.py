@@ -38,15 +38,15 @@ def main():
         # Strip outer quotes
         if (title.startswith('"') and title.endswith('"')) or (title.startswith("'") and title.endswith("'")):
             title = title[1:-1]
-        padded_title = title + "   "
         if len(title) > 20:
+            padded_title = (title + "   ").replace(" ", "\xa0")
             print(f"${{font IBM Plex Mono:size=10.5}}${{color1}}Track: $alignr${{color0}}${{scroll 20 1 {padded_title}}}")
         else:
             print(f"${{font IBM Plex Mono:size=10.5}}${{color1}}Track: $alignr${{color0}}{title}")
             
     if artist:
-        padded_artist = artist + "   "
         if len(artist) > 20:
+            padded_artist = (artist + "   ").replace(" ", "\xa0")
             print(f"${{font IBM Plex Mono:size=10.5}}${{color1}}Artist: $alignr${{color0}}${{scroll 20 1 {padded_artist}}}")
         else:
             print(f"${{font IBM Plex Mono:size=10.5}}${{color1}}Artist: $alignr${{color0}}{artist}")
