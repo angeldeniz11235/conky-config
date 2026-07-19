@@ -3,9 +3,9 @@ conky.config = {
     background = false,
     border_width = 0,
     cpu_avg_samples = 2,
-    default_color = '#e2e8f0',
-    default_outline_color = '#e2e8f0',
-    default_shade_color = '#e2e8f0',
+    default_color = '#ffffff',
+    default_outline_color = '#ffffff',
+    default_shade_color = '#ffffff',
     double_buffer = true,
     draw_borders = false,
     draw_graph_borders = false,
@@ -22,9 +22,9 @@ conky.config = {
     out_to_stderr = false,
     own_window = true,
     own_window_argb_visual = true,
-    own_window_argb_value = 110, -- Sleek glass transparency
+    own_window_argb_value = 240, -- High opacity (94%) for crisp readability
     own_window_class = 'Conky',
-    own_window_colour = '0c0f1d', -- Modern dark slate glass background
+    own_window_colour = '120d18', -- Rich dark sunset plum to match the golden hour sky
     own_window_hints = 'undecorated,below,sticky,skip_taskbar,skip_pager',
     own_window_transparent = false,
     own_window_type = 'dock',
@@ -39,13 +39,13 @@ conky.config = {
     use_xft = true,
     xftalpha = 1.0,
     
-    -- Custom Theme Color Palette (Glassmorphism)
-    color0 = '#e2e8f0', -- Default text (light silver)
-    color1 = '#64748b', -- Muted labels (slate grey)
-    color2 = '#06b6d4', -- Primary Accent (neon cyan)
-    color3 = '#a855f7', -- Secondary Accent (neon purple)
-    color4 = '#10b981', -- Success / Green Accent (mint)
-    color5 = '#ef4444', -- Warning / Red Accent (rose)
+    -- High Contrast Color Palette (Complementary to Sunset Background)
+    color0 = '#ffffff', -- Default text (bright white)
+    color1 = '#94a3b8', -- Muted labels (slate grey)
+    color2 = '#38bdf8', -- Accent 1 (electric cyan)
+    color3 = '#c084fc', -- Accent 2 (bright lavender)
+    color4 = '#34d399', -- Temp / Status (mint green)
+    color5 = '#fda4af', -- Warning / Alert (soft rose)
 }
 
 conky.text = [[
@@ -55,7 +55,7 @@ ${color1}${hr 1}
 ${font IBM Plex Mono:size=11}${color1}CPU $alignr${color2}$cpu%
 ${color1}Freq $alignr${color0}$freq_g GHz
 ${color1}Temp $alignr${color4}${hwmon k10temp temp 1}°C
-${cpugraph cpu0 30,260 06b6d4 a855f7}
+${cpugraph cpu0 30,260 38bdf8 c084fc}
 
 ${font IBM Plex Mono:size=11}${color1}Core Usage
 ${font IBM Plex Mono:size=9.5}${color1}C01: ${color0}${goto 48}${cpu cpu1}% ${goto 90}${color2}${cpubar cpu1 4,170}${color0}
@@ -67,26 +67,28 @@ ${font IBM Plex Mono:size=11}${color1}RAM $alignr${color0}$mem / $memmax
 ${color2}${membar 4}
 
 ${font IBM Plex Mono:size=11}${color1}Disk Utilization
-${color1}Root: ${color0}${fs_used /} / ${fs_size /} $alignr${color1}Home: ${color0}${fs_used /home} / ${fs_size /home}
-${color3}${fs_bar 4,120 /}${alignr}${fs_bar 4,120 /home}
+${color1}Root $alignr${color0}${fs_used /} / ${fs_size /}
+${color3}${fs_bar 4,260 /}
+${color1}Home $alignr${color0}${fs_used /home} / ${fs_size /home}
+${color3}${fs_bar 4,260 /home}
 ${color1}${hr 1}
 ${font IBM Plex Mono:size=11}${color1}Network
-$alignc${if_existing /proc/net/route enp37s0}${color4}Ethernet (enp37s0)${else}${if_up usb0}${color4}USB (usb0)${else}${if_existing /proc/net/route wlx7419f816edb1}${color2}${wireless_essid wlx7419f816edb1} [WIFI]${else}${if_existing /proc/net/route wlxfc221c300c66}${color2}${wireless_essid wlxfc221c300c66} [WIFI]${else}${if_existing /proc/net/route wlo1}${color2}${wireless_essid wlo1} [WIFI]${else}${color5}Not Connected${endif}${endif}${endif}${endif}${endif}
+$alignc${if_existing /proc/net/route enp37s0}${color4}Ethernet (enp37s0)${else}${if_up usb0}${color4}USB (usb0)${else}${if_existing /proc/net/route wlx7419f816edb1}${color2}${scroll 16 1 ${wireless_essid wlx7419f816edb1}} [WIFI]${else}${if_existing /proc/net/route wlxfc221c300c66}${color2}${scroll 16 1 ${wireless_essid wlxfc221c300c66}} [WIFI]${else}${if_existing /proc/net/route wlo1}${color2}${scroll 16 1 ${wireless_essid wlo1}} [WIFI]${else}${color5}Not Connected${endif}${endif}${endif}${endif}${endif}
 ${if_existing /proc/net/route enp37s0}
 ${color1}Up: ${color0}${upspeed enp37s0}${alignr}${color1}Down: ${color0}${downspeed enp37s0}
-${upspeedgraph enp37s0 20,120 ef4444 ef4444}${alignr}${downspeedgraph enp37s0 20,120 10b981 10b981}
+${upspeedgraph enp37s0 20,120 fda4af fda4af}${alignr}${downspeedgraph enp37s0 20,120 34d399 34d399}
 ${endif}${if_up usb0}${if_existing /proc/net/route usb0}
 ${color1}Up: ${color0}${upspeed usb0}${alignr}${color1}Down: ${color0}${downspeed usb0}
-${upspeedgraph usb0 20,120 ef4444 ef4444}${alignr}${downspeedgraph usb0 20,120 10b981 10b981}
+${upspeedgraph usb0 20,120 fda4af fda4af}${alignr}${downspeedgraph usb0 20,120 34d399 34d399}
 ${endif}${endif}${if_existing /proc/net/route wlx7419f816edb1}
 ${color1}Up: ${color0}${upspeed wlx7419f816edb1}${alignr}${color1}Down: ${color0}${downspeed wlx7419f816edb1}
-${upspeedgraph wlx7419f816edb1 20,120 ef4444 ef4444}${alignr}${downspeedgraph wlx7419f816edb1 20,120 10b981 10b981}
+${upspeedgraph wlx7419f816edb1 20,120 fda4af fda4af}${alignr}${downspeedgraph wlx7419f816edb1 20,120 34d399 34d399}
 ${endif}${if_existing /proc/net/route wlxfc221c300c66}
 ${color1}Up: ${color0}${upspeed wlxfc221c300c66}${alignr}${color1}Down: ${color0}${downspeed wlxfc221c300c66}
-${upspeedgraph wlxfc221c300c66 20,120 ef4444 ef4444}${alignr}${downspeedgraph wlxfc221c300c66 20,120 10b981 10b981}
+${upspeedgraph wlxfc221c300c66 20,120 fda4af fda4af}${alignr}${downspeedgraph wlxfc221c300c66 20,120 34d399 34d399}
 ${endif}${if_existing /proc/net/route wlo1}
 ${color1}Up: ${color0}${upspeed wlo1}${alignr}${color1}Down: ${color0}${downspeed wlo1}
-${upspeedgraph wlo1 20,120 ef4444 ef4444}${alignr}${downspeedgraph wlo1 20,120 10b981 10b981}
+${upspeedgraph wlo1 20,120 fda4af fda4af}${alignr}${downspeedgraph wlo1 20,120 34d399 34d399}
 ${endif}
 ${color1}${hr 1}
 ${execpi 2 /home/wh0/Programming/conky-config/parse_media.py}
