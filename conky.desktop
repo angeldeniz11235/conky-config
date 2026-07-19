@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Exec=conky -c /home/j3rk/.conkyrc -d
+Exec=conky -c /home/wh0/.conkyrc -d
 Hidden=false
 NoDisplay=false
 X-GNOME-Autostart-enabled=true

@@ -47,22 +47,13 @@ ${color grey}CPU $alignr${color}$cpu%
 ${color grey}${cpugraph cpu0 25,260 #d4a8ff #d4a8ff}
 ${color grey}Freq ${font IBM Plex Mono:size=10.5}$alignr${color}$freq_g Ghz
 
-${font IBM Plex Mono:size=11}${color grey}Tctl    Tccd1${goto 140}${alignr}Tccd2
-${color}${hwmon k10temp temp 1}°C    ${hwmon k10temp temp 3}°C${alignr}${hwmon k10temp temp 4}°C
+${font IBM Plex Mono:size=11}${color grey}CPU Temp (Tctl)$alignr${color}${hwmon k10temp temp 1}°C
 
 ${font IBM Plex Mono:size=11}${color grey}Core Usage
 ${font IBM Plex Mono:size=9.5}${color grey}C01: ${color}${goto 48}${cpu cpu1}% ${goto 90}${color #d4a8ff}${cpubar cpu1 5,170}${color}
 ${color grey}C02: ${color}${goto 48}${cpu cpu2}% ${goto 90}${color #49A3FC}${cpubar cpu2 5,170}${color}
 ${color grey}C03: ${color}${goto 48}${cpu cpu3}% ${goto 90}${color #50fa7b}${cpubar cpu3 5,170}${color}
 ${color grey}C04: ${color}${goto 48}${cpu cpu4}% ${goto 90}${color #ffb86c}${cpubar cpu4 5,170}${color}
-${color grey}C05: ${color}${goto 48}${cpu cpu5}% ${goto 90}${color #d4a8ff}${cpubar cpu5 5,170}${color}
-${color grey}C06: ${color}${goto 48}${cpu cpu6}% ${goto 90}${color #49A3FC}${cpubar cpu6 5,170}${color}
-${color grey}C07: ${color}${goto 48}${cpu cpu7}% ${goto 90}${color #50fa7b}${cpubar cpu7 5,170}${color}
-${color grey}C08: ${color}${goto 48}${cpu cpu8}% ${goto 90}${color #ffb86c}${cpubar cpu8 5,170}${color}
-${color grey}C09: ${color}${goto 48}${cpu cpu9}% ${goto 90}${color #d4a8ff}${cpubar cpu9 5,170}${color}
-${color grey}C10: ${color}${goto 48}${cpu cpu10}% ${goto 90}${color #49A3FC}${cpubar cpu10 5,170}${color}
-${color grey}C11: ${color}${goto 48}${cpu cpu11}% ${goto 90}${color #50fa7b}${cpubar cpu11 5,170}${color}
-${color grey}C12: ${color}${goto 48}${cpu cpu12}% ${goto 90}${color #ffb86c}${cpubar cpu12 5,170}${color}
 
 ${font IBM Plex Mono:size=11}${color grey}RAM${font IBM Plex Mono:size=10.5}$alignr${color}$mem/$memmax
 ${color #BEC8CB}${membar 5}
