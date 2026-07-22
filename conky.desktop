@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
-Exec=conky -c /home/wh0/.conkyrc -d
+Exec=bash -c "conky -c ~/.conkyrc -d && sleep 2 && python3 ~/Programming/easyeffects-switcher/toggle_widget.py"
 Hidden=false
 NoDisplay=false
 X-GNOME-Autostart-enabled=true
-Name=Conky System Monitor
-Comment=Start Conky on login
+Name=Conky System Monitor & Switcher Widget
+Comment=Start Conky and EasyEffects Switcher Widget on login
