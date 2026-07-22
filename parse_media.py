@@ -2,8 +2,19 @@
 import json
 import os
 
-STATUS_FILE = "/home/wh0/Programming/easyeffects-switcher/status.json"
+STATUS_FILE = os.path.expanduser("~/Programming/easyeffects-switcher/status.json")
+CONFIG_FILE = os.path.expanduser("~/Programming/easyeffects-switcher/config.json")
 STATE_FILE = "/dev/shm/conky_media_scroll_state.json"
+
+def get_switcher_enabled():
+    if os.path.exists(CONFIG_FILE):
+        try:
+            with open(CONFIG_FILE, "r") as f:
+                data = json.load(f)
+                return data.get("enabled", True)
+        except Exception:
+            pass
+    return True
 
 def write_shm(filename, content):
     try:
@@ -21,6 +32,9 @@ def remove_shm(filename):
             pass
 
 def main():
+    switcher_str = "${color4}[ON]" if get_switcher_enabled() else "${color5}[OFF]"
+    write_shm("conky_switcher_status", switcher_str)
+
     if not os.path.exists(STATUS_FILE):
         write_shm("conky_media_player", "Inactive")
         write_shm("conky_media_preset", "None")
